@@ -1,4 +1,4 @@
-"""WorkerGuild 多用户 Web —— 法国大革命风格 · 中/英/法三语 · 献纳资产。
+"""WorkerGuild 多用户 Web —— 法国大革命风格 · 中/英/法/日四语 · 献纳资产。
 
 v0.6.0 新增：
 - 献纳（Article V）：上传 worker（可执行接单）或登记 skill/mcp 资产，附宣言
@@ -424,6 +424,7 @@ footer{color:var(--gold);font-size:11.5px;letter-spacing:1.2px;text-align:center
       <button id="lg-zh" onclick="setLang('zh')">中文</button>
       <button id="lg-en" onclick="setLang('en')">EN</button>
       <button id="lg-fr" onclick="setLang('fr')">FR</button>
+<button id="lg-ja" onclick="setLang('ja')">日本語</button>
     </div>
   </div>
 </header>
@@ -678,13 +679,54 @@ const I18N = {
     myPerf:"Performance de mes ouvriers", thRuns:"Runs", thRate:"Réel vs annoncé",
     noMine:"Aucune contribution — l'article V vous attend.",
     footer:"Liberté des tâches · Égalité des ouvriers · Fraternité de la guilde — L'An CCXXXV · prototype de simulation",
+  },
+  ja: {
+    motto:"任務の自由 · 労働者の平等 · ギルドの友愛",
+    flow:["依頼","預託","割当","実行","検収","精算 / 返金"],
+    e1:"第一条", authTitle:"市民登録 — サインインまたは入会",
+    phUser:"市民名（3〜32文字）", phPass:"パスワード（6文字以上）",
+    login:"サインイン", register:"入会登録 · +100コイン",
+    authHint:"シミュレーション期間：入会するとデモ用 WorkerCoin 100枚を進呈します。市民ごとにウォレットは独立し、互いの残高は見えません。",
+    logout:"サインアウト", hello:"市民 ",
+    e2:"第二条", newTask:"新しいタスク",
+    lbGoal:"タスクの目標", phGoal:"例：この Markdown をきれいに整える",
+    lbWorker:"ワーカーを割り当て", autoOpt:"auto · タスク種別で自動割り当て（検収済みワーカーのみ）",
+    lbTags:"タスク種別（自動割り当てはこの条件でワーカーを絞り込みます）", unverified:"未検収", errNoTags:"自動割り当てにはタスク種別を選択してください",
+    lbContent:"タスク内容（Markdown）",
+    submit:"預託して割り当て",
+    e3:"第三条", myTasks:"マイタスク",
+    thTask:"タスク", thWorker:"ワーカー", thResult:"結果", thAmount:"金額",
+    settled:"精算済み", refunded:"返金済み",
+    empty:"まだタスクがありません — 最初の1件を依頼してみましょう。",
+    e4:"第四条", result:"実行結果",
+    waiting:"提出を待っています…", running:"実行中…",
+    failSubmit:"送信に失敗しました",
+    verify:"検収", output:"成果物", error:"エラー",
+    kTask:"タスク", kWorker:"ワーカー", kEscrow:"預託", kBal:"残高",
+    stateSettled:"検収合格 — 精算済み", stateRefunded:"不合格 — 返金済み",
+    e5:"第五条", contribute:"資産の献納 — 捧げることは鋳造すること",
+    lbType:"種別", optWorker:"ワーカー（実行可能）", optSkill:"Skill（登録）", optMcp:"MCP（登録）",
+    lbId:"アセットID（小文字・数字・ハイフン）", lbName:"名称",
+    lbPrice:"価格（WorkerCoin/タスク）", lbTimeout:"タイムアウト（秒）",
+    lbModel:"必要なモデル（任意）", lbClaim:"推定成功率（%）",
+    lbDesc:"説明：できるタスクの内容", phDesc:"例：文書中の英単語をすべて大文字にする",
+    lbCaps:"能力タグ（カンマ区切り）", lbCode:"run.py のコード（ワーカーは必須）",
+    btnUpload:"献納", uploadOk:"献納しました（未検収：メンテナのレビューまでは手動指名のタスクのみ）：",
+    uploadHint:"献納は奉納です：アセットはプロジェクトの共有プールに加わります。新しいワーカーは「未検収」 — メンテナのレビューまでは手動指名のタスクのみを受け、自動割り当てには参加しません。v0 はセルフホストの信頼モデルです：アップロードされたコードはこのマシン上で直接実行されるため、公開デプロイの前にはコンテナサンドボックスが必要です。",
+    regTitle:"アセット名簿", regWorkers:"ワーカー（割り当て可能）", regAssets:"Skill / MCP（登録済み）",
+    e6:"第六条", boardTitle:"ギルドの進捗 — 双方から見える",
+    laneRun:"進行中", laneSettled:"精算済み", laneRefunded:"返金済み",
+    kTasksTotal:"プラットフォームのタスク", kSettleRate:"精算率", kVolume:"取引高", myEarnings:"自分のアセット収益",
+    myPerf:"自分のワーカーの実績", thRuns:"実行数", thRate:"実績 vs 宣言",
+    noMine:"まだ献納がありません — 第五条があなたを待っています。",
+    footer:"任務の自由 · 労働者の平等 · ギルドの友愛 — 共和235年 · シミュレーション試作",
   }
 };
 const OKICON='<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 6l3 3 5-7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
 const NOICON='<svg width="10" height="10" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8"/></svg>';
 
 let LANG = localStorage.getItem('guild_lang');
-if (!['zh','en','fr'].includes(LANG)) LANG = (navigator.language||'').startsWith('zh') ? 'zh' : (navigator.language||'').startsWith('fr') ? 'fr' : 'en';
+if (!['zh','en','fr','ja'].includes(LANG)) LANG = (navigator.language||'').startsWith('zh') ? 'zh' : (navigator.language||'').startsWith('fr') ? 'fr' : (navigator.language||'').startsWith('ja') ? 'ja' : 'en';
 const t = k => I18N[LANG][k];
 // 非中文界面：金额单位与工人的英文展示名
 const money = s => (typeof s === 'string' && LANG !== 'zh') ? s.replace('工人币', 'coins') : s;
@@ -692,7 +734,7 @@ const wname = w => (LANG !== 'zh' && w.display_name_en) ? w.display_name_en : w.
 
 function applyI18n(){
   document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
-  ['zh','en','fr'].forEach(l => document.getElementById('lg-'+l).classList.toggle('on', l===LANG));
+  ['zh','en','fr','ja'].forEach(l => document.getElementById('lg-'+l).classList.toggle('on', l===LANG));
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.getElementById('flowbar').innerHTML =

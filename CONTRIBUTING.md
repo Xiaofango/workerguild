@@ -11,7 +11,7 @@ Thank you for considering a contribution! WorkerGuild is a guild — every contr
 | 🛠 **Add a worker** | ⭐ best first PR | Pick a task type with *deterministically checkable* output, follow the 3-file contract below |
 | ⚖️ **Add a verify rule** | small | Extend `workerguild/verify.py` + register in `BUILTIN` + update [protocol/verify-spec.md](protocol/verify-spec.md) + tests |
 | 🐛 **Fix a bug** | any | Open an issue first for non-trivial fixes |
-| 🌍 **Improve a translation** | small | READMEs live in 8 languages; keep sections aligned with the English canonical version |
+| 🌍 **Improve a translation** | small | READMEs live in 8 languages and the web UI (`server/app.py`) in 4 — zh / en / fr / ja; keep everything aligned with the English canonical version |
 | 📜 **Protocol changes** | RFC | Breaking changes to `protocol/` require an RFC in [Discussions](https://github.com/Xiaofango/workerguild/discussions) |
 
 ## Development setup
