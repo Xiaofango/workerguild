@@ -80,6 +80,15 @@ def r_not_regex(ctx, pattern: str, flags: str = "m") -> RuleFnReturn:
     except re.error as e:
         return False, f"非法正则: {e}"
     return (not hits), (f"命中 {len(hits)} 处: {hits[:3]}" if hits else "ok")
+    
+
+def r_regex_match(ctx, pattern: str, flags: str = "m") -> RuleFnReturn:
+        f = re.M if flags == "m" else 0
+        try:
+                    m = re.search(pattern, _md_text(ctx), f)
+except re.error as e:
+        return False, f"非法正则: {e}"
+    return (m is not None), ("ok" if m else f"未命中 pattern: {pattern}")
 
 
 def r_frontmatter_valid(ctx, required_keys: List[str] = None) -> RuleFnReturn:
@@ -145,6 +154,7 @@ BUILTIN = {
     "no_trailing_whitespace": r_no_trailing_whitespace,
     "heading_hierarchy": r_heading_hierarchy,
     "not_regex": r_not_regex,
+    "regex_match": r_regex_match,
     "frontmatter_valid": r_frontmatter_valid,
     "json_has_keys": r_json_has_keys,
     "numbers_positive": r_numbers_positive,

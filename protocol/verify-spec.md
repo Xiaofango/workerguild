@@ -21,6 +21,7 @@ rules:
 | `no_trailing_whitespace` | — | 无行尾空白 |
 | `heading_hierarchy` | — | 标题不跳级（h1→h3 违规）、至多一个 h1 |
 | `not_regex` | `pattern` | 正则不命中产出（用于「列表符号已统一」等） |
+| `regex_match` | `pattern` | 正则命中产出（用于「须以签名行结尾」「须含三条要点」等） |
 | `frontmatter_valid` | `required_keys` | frontmatter 存在、YAML 合法、必填字段齐全 |
 | `json_has_keys` | `keys` | 结构化产出含必填字段 |
 | `numbers_positive` | `keys` | 指定数值字段为正 |

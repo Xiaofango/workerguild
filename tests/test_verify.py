@@ -22,9 +22,28 @@ def test_bullets_normalized():
     assert run(rule, {}, "- a\n  - b")["passed"]
     assert not run(rule, {}, "* a")["passed"]
     assert not run(rule, {}, "  + a")["passed"]
+    
+    
+    def test_regex_match():
+        rule = [VerifyRule("regex_match", {"pattern": "^-- Best regards$"})]
+        assert run(rule, {}, "Hello\n\n-- Best regards")["passed"]
+        assert run([VerifyRule("regex_match", {"pattern": "three"})], {}, "one two three")["passed"]
+        result = run(rule, {}, "Hello\n\n-- Regards")
+        assert not result["passed"]
+        assert "-- Best regards" in result["results"][0]["detail"]
+    
 
+def test_regex_match_invalid_regex_fails_closed():
+    result = run([VerifyRule("regex_match", {"pattern": "([invalid"})], {}, "any output")
+    assert not result["passed"]
+    assert result["results"][0]["detail"]
+    
 
-def test_markdown_parsable():
+def test_regex_match_non_text_output():
+    assert not run([VerifyRule("regex_match", {"pattern": "x"})], {}, {"words": 3})["passed"]
+    
+    
+    def test_markdown_parsable():
     assert not run([VerifyRule("markdown_parsable")], {}, "```py\nunclosed")["passed"]
     assert run([VerifyRule("markdown_parsable")], {}, "# hi\n\ntext")["passed"]
     assert not run([VerifyRule("markdown_parsable")], {}, {"words": 3})["passed"]

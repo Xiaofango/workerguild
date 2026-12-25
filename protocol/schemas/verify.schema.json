@@ -14,7 +14,7 @@
             "type": "string",
             "enum": [
               "output_nonempty", "markdown_parsable", "no_trailing_whitespace",
-              "heading_hierarchy", "not_regex", "frontmatter_valid",
+              "heading_hierarchy", "not_regex", "regex_match", "frontmatter_valid",
               "json_has_keys", "numbers_positive", "length_ratio", "contains_all"
             ]
           },
