@@ -139,6 +139,15 @@ def r_contains_all(ctx, terms: List[str] = None, from_input: str = None) -> Rule
     return (not missing), (f"缺失术语: {missing[:5]}" if missing else "ok")
 
 
+def r_line_count_range(ctx, min_lines: int = 0, max_lines: int = None) -> RuleFnReturn:
+    p = ctx.get("output_payload")
+    if not isinstance(p, str):
+        return False, "产出不是文本"
+    n = len(p.splitlines())
+    ok = n >= min_lines and (max_lines is None or n <= max_lines)
+    return ok, ("ok" if ok else f"行数 {n} 不在 [{min_lines}, {'∞' if max_lines is None else max_lines}]")
+
+
 BUILTIN = {
     "output_nonempty": r_output_nonempty,
     "markdown_parsable": r_markdown_parsable,
@@ -150,6 +159,7 @@ BUILTIN = {
     "numbers_positive": r_numbers_positive,
     "length_ratio": r_length_ratio,
     "contains_all": r_contains_all,
+    "line_count_range": r_line_count_range,
 }
 
 
