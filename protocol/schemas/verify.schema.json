@@ -15,7 +15,8 @@
             "enum": [
               "output_nonempty", "markdown_parsable", "no_trailing_whitespace",
               "heading_hierarchy", "not_regex", "frontmatter_valid",
-              "json_has_keys", "numbers_positive", "length_ratio", "contains_all"
+              "json_has_keys", "numbers_positive", "length_ratio", "contains_all",
+              "line_count_range"
             ]
           },
           "pattern": {"type": "string"},
@@ -24,7 +25,9 @@
           "minimum": {"type": "number", "minimum": 0},
           "maximum": {"type": "number", "exclusiveMinimum": 0},
           "terms": {"type": "array", "items": {"type": "string"}},
-          "from_input": {"type": "string"}
+          "from_input": {"type": "string"},
+          "min_lines": {"type": "integer", "minimum": 0},
+          "max_lines": {"type": "integer", "minimum": 0}
         }
       }
     },
