@@ -26,6 +26,7 @@ rules:
 | `numbers_positive` | `keys` | 指定数值字段为正 |
 | `length_ratio` | `minimum`,`maximum` | 产出长度 / 输入长度在区间内（防翻译丢内容） |
 | `contains_all` | `terms` 或 `from_input` | 指定术语全部出现 |
+| `line_count_range` | `min_lines`,`max_lines`（均可选） | 文本产出行数在区间内（含边界）；非文本判不通过 |
 
 ## 评估语义
 

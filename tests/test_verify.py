@@ -64,3 +64,18 @@ def test_unknown_rule_fails_closed():
     rep = run([VerifyRule("no_such_rule")], {}, "whatever")
     assert not rep["passed"]
     assert "未知规则" in rep["results"][0]["detail"]
+
+
+def test_line_count_range():
+    rule = lambda **p: [VerifyRule("line_count_range", p)]
+    both = rule(min_lines=2, max_lines=3)
+    assert run(both, {}, "a\nb")["passed"]
+    assert run(both, {}, "a\nb\nc\n")["passed"]
+    assert not run(both, {}, "a")["passed"]
+    assert not run(both, {}, "a\nb\nc\nd")["passed"]
+    assert run(rule(min_lines=2), {}, "a\nb\nc\nd")["passed"]
+    assert run(rule(max_lines=3), {}, "a")["passed"]
+    assert run(rule(), {}, "a")["passed"]
+    rep = run(rule(), {}, {"words": 3})
+    assert not rep["passed"]
+    assert "不是文本" in rep["results"][0]["detail"]
